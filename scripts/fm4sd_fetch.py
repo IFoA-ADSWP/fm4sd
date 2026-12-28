@@ -47,11 +47,11 @@ import time
 import traceback
 import urllib.error
 import urllib.parse
-import urllib.request
 from dataclasses import dataclass, field, asdict
 
 import entry as entry_vocab
 import manifest as manifest_store
+import net
 import payload as payload_store
 from html.parser import HTMLParser
 from pathlib import Path
@@ -110,6 +110,7 @@ INDEX_INPUTS: tuple[tuple[str, bool], ...] = (
     ("references/manifest.json", False),
     ("scripts/entry.py", True),
     ("scripts/manifest.py", True),
+    ("scripts/net.py", True),
     ("scripts/payload.py", True),
 )
 
@@ -659,24 +660,6 @@ class Limiters:
         self.web = RateLimiter(POLITE_REQS_PER_SECOND)
 
 
-def http_get(url: str, limiter: RateLimiter, retries: int = 3) -> bytes:
-    """GET with backoff. Raises on final failure."""
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        limiter.wait()
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return r.read()
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
-            last_err = e
-            # 404 is definitive; do not retry it.
-            if isinstance(e, urllib.error.HTTPError) and e.code == 404:
-                raise
-            time.sleep(2**attempt)
-    raise last_err  # type: ignore[misc]
-
-
 def resolve_arxiv_rev(arxiv_id: str, limiter: RateLimiter,
                       fallback: RateLimiter | None = None) -> int:
     """Return the revision number arXiv currently serves for an unversioned id.
@@ -694,7 +677,7 @@ def resolve_arxiv_rev(arxiv_id: str, limiter: RateLimiter,
     """
     url = f"{ARXIV_API}{urllib.parse.quote(arxiv_id, safe='/')}"
     try:
-        blob = http_get(url, limiter)
+        blob = net.get(url, pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
     except Exception as e:  # noqa: BLE001
         if DEBUG:
             traceback.print_exc()
@@ -718,7 +701,7 @@ def resolve_arxiv_rev_from_abs(arxiv_id: str, limiter: RateLimiter) -> int:
     """
     url = f"https://arxiv.org/abs/{urllib.parse.quote(arxiv_id, safe='/')}"
     try:
-        blob = http_get(url, limiter)
+        blob = net.get(url, pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
     except Exception as e:  # noqa: BLE001
         if DEBUG:
             traceback.print_exc()
@@ -760,7 +743,7 @@ def resolve_arxiv_revs(arxiv_ids: list[str], limiter: RateLimiter,
         chunk = uniq[start:start + ARXIV_API_BATCH]
         query = ",".join(urllib.parse.quote(a, safe="/") for a in chunk)
         try:
-            blob = http_get(f"{ARXIV_API}{query}", limiter)
+            blob = net.get(f"{ARXIV_API}{query}", pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
         except Exception as e:  # noqa: BLE001
             if DEBUG:
                 traceback.print_exc()
@@ -1034,6 +1017,15 @@ def classify_failure(exc: BaseException) -> str:
     """
     if isinstance(exc, RoutePayloadError) and exc.reason != "unknown":
         return exc.reason
+    if isinstance(exc, net.HttpError):
+        # The shared client wraps the HTTPError; its status is the same fact.
+        if exc.status in (401, 402):
+            return "paywall"
+        if exc.status in (403, 407, 429, 503):
+            return "captcha"
+        if exc.status in (404, 410):
+            return "dead"
+        return "unknown"
     if isinstance(exc, urllib.error.HTTPError):
         if exc.code in (401, 402):
             return "paywall"
@@ -1082,7 +1074,7 @@ def fetch_arxiv(paper: Paper, limiter: RateLimiter, force: bool = False) -> Pape
 
     # --- try LaTeX source first ---
     try:
-        blob = http_get(f"https://arxiv.org/src/{aid}{suffix}", limiter)
+        blob = net.get(f"https://arxiv.org/src/{aid}{suffix}", pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
         bundle = dest / "source.tar.gz"
         bundle.write_bytes(blob)
         paper.sha256 = hashlib.sha256(blob).hexdigest()
@@ -1113,7 +1105,7 @@ def fetch_arxiv(paper: Paper, limiter: RateLimiter, force: bool = False) -> Pape
 
     # --- fall back to PDF ---
     try:
-        pdf = http_get(f"https://arxiv.org/pdf/{aid}{suffix}", limiter)
+        pdf = net.get(f"https://arxiv.org/pdf/{aid}{suffix}", pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
         pages, n_bytes = extract_text_from_pdf(pdf, dest)
         paper.sha256 = hashlib.sha256(pdf).hexdigest()
         paper.source = "pdf"
@@ -1159,7 +1151,7 @@ def fetch_route(paper: Paper, limiter: RateLimiter, force: bool = False) -> Pape
     reasons: list[str] = []
     for route in routes:
         try:
-            blob = http_get(route.url, limiter)
+            blob = net.get(route.url, pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT)
             if route.kind == "pdf":
                 if not blob.startswith(b"%PDF"):
                     reason = "captcha" if looks_challenged(blob) else "unknown"
@@ -1426,7 +1418,7 @@ def compare_remote() -> None:
     able to overwrite the record on the other side.
     """
     limiter = RateLimiter()
-    md = http_get(INDEX_URL, limiter).decode("utf-8", "replace")
+    md = net.get(INDEX_URL, pace=limiter, user_agent=USER_AGENT, timeout=TIMEOUT).decode("utf-8", "replace")
     up = parse_index(md)
 
     local: list[Paper] = []
