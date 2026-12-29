@@ -11,6 +11,20 @@ a locally fetched corpus (`papers/`, gitignored), a machine-readable manifest
 per-paper digests under `references/summaries/`. Figures and their derivation live in
 `PROVENANCE.md`; this page records how the fork relates to upstream and when it syncs.
 
+## Citable digests and retrieval
+
+**Citable standard (#80, decided 2026-12-29).** A positive digest claim records the quoted
+sentence or table, its location (section/page), the version read, and the licence posture
+per source entry; a negative claim records a search log (terms, corpus version, date,
+exclusions). Every digest carries an `## Evidence` block with those fields, and
+`scripts/check_digests.py` (gate check 4) HARD FAILS on a missing one — licence posture is
+the manifest's per-entry record (`references/manifest.json`), so a digest never restates a
+licence the manifest does not hold. Full statement: `PROVENANCE.md` §Digests.
+
+**Retrieval trigger (#81, decided 2026-12-29).** Grep over `papers/` is sufficient now; no
+retrieval prototype. Revisit when either trigger fires: the corpus passes **1,500
+entries**, or a needed query arises that grep cannot express (semantic/ranked retrieval).
+
 ## Upstream relationship
 
 **Posture — merge, not re-sync.** Syncing is a plain `git merge upstream/main`. The

@@ -52,3 +52,12 @@ why distillation is not a free win for a project that depends on ICL.
   definition left to the paper's own threshold.
 - TabPFN v2.5-centric; no TabICL, no regression-tail, no insurance evaluation.
 - No released weights; code link present in the index entry.
+
+## Evidence
+
+- Version read: arXiv 2608.10837v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2608.10837 (quoted verbatim below); source papers/tacticl/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> The strong performance of foundation models for tabular tasks comes at substantial inference costs. Distilling models into task-specific architectures reduces model size and computational demands but also sacrifices in-context adaptability.

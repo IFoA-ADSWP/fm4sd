@@ -68,3 +68,12 @@ reduces class count by ≥10×.
   (per its paper), so the two are already coupled at the data level.
 - Later TabICLv2 (arXiv 2602.11139) is a separate, much larger effort — 24.5 H100-days. This
   digest covers v1.
+
+## Evidence
+
+- Version read: arXiv 2502.05564v2 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2502.05564 (quoted verbatim below); source papers/tabicl/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> The long-standing dominance of gradient-boosted decision trees on tabular data is currently challenged by tabular foundation models using In-Context Learning (ICL): setting the training data as context for the test data and predicting in a single forward pass without parameter updates. While TabPFNv2 foundation model excels on tables with up to 10K samples, its alternating column- and row-wise attentions make handling large training sets computationally prohibitive.

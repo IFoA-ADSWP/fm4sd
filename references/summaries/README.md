@@ -4,6 +4,14 @@ Close readings of the papers that matter most, plus the output of targeted corpu
 Each digest cites the extracted text it was written from, so claims are traceable to
 `papers/<slug>/text.txt`.
 
+**Citable standard (#80).** Every digest ends with an `## Evidence` block recording, per
+source entry: the version read, the licence posture (from `../manifest.json`), the
+location of its quoted/table evidence, and the quoted evidence itself; corpus-scope
+negative claims carry a `Search log:` line (terms, corpus version, date, exclusions —
+`SWEEPS.md` is the sweep record). `scripts/check_digests.py` HARD FAILS a digest missing
+any required field. **Retrieval (#81):** grep is sufficient until the corpus passes 1,500
+entries or a query arises that grep cannot express.
+
 ## Round 2 digests — aimed at this project's open questions
 
 Found by sweeping for (A) the severity ceiling, (B) the hardware wall, (C) the

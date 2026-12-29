@@ -522,3 +522,15 @@ So the project's contribution is narrower than "unclaimed", but it is still dist
 3. **A negative sweep result must be re-run with a looser threshold before it is published.**
    Both errors above were caught only because the key negative result was double-checked against
    a direct `grep -rl`.
+
+## Search log
+
+Negative claims in this file rest on this log (citable standard, #80):
+
+- Terms: the per-question `fm4sd_search.py grep` commands under Q1–Q6 above.
+- Corpus: the 225-paper local corpus at first run (2026-10-07); Q6 was run later
+  against the then-current corpus via the arXiv API (see its note).
+- Date: 2026-10-07 (Q1–Q5); 2026-11-21 (Q6).
+- Exclusions: exactly the filters shown in each command (`--min-hits`,
+  `--category`); the CORRECTION block below records the round-1 `--min-hits 3`
+  exclusion that invalidated one negative result.

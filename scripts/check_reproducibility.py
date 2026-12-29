@@ -8,7 +8,7 @@ reads upstream's README once.
 
     python3 scripts/check_reproducibility.py
 
-Three checks, each independent:
+Four checks, each independent:
 
 1. **Manifest equality on README-derived fields.** `--index` is re-run in a
    scratch copy of the repo and the regenerated manifest is compared with the
@@ -38,7 +38,13 @@ Three checks, each independent:
    `fm4sd_search.py stats`, which those documents cite as the source of their
    numbers, has to agree too.
 
-Exit status is 0 only when all three pass. Failures name the document, the
+4. **Digests carry citable evidence** (#80). Every digest in
+   `references/summaries/` must carry an `## Evidence` block with Version read,
+   Licence (per source entry), Location and Quoted evidence fields, quoted
+   evidence in the body, and a search log behind any corpus-scope negative.
+   Delegated to `scripts/check_digests.py`; missing fields HARD FAIL.
+
+Exit status is 0 only when all four pass. Failures name the document, the
 figure and both values, so the fix is obvious from the log.
 """
 
@@ -70,6 +76,7 @@ from fm4sd_fetch import (  # noqa: E402
     LICENCE_URL_FIELDS,
     corpus_figures,
 )
+import check_digests  # noqa: E402
 import entry as entry_vocab  # noqa: E402
 import manifest as manifest_store  # noqa: E402
 
@@ -638,10 +645,31 @@ def check_published_counts(verbose: bool) -> str:
 # Entry point
 # --------------------------------------------------------------------------
 
+def check_digest_evidence(verbose: bool) -> str:
+    """Check 4: every digest carries the citable-evidence fields (#80, decided 2026-12-29).
+
+    Delegates to scripts/check_digests.py so the standard has one implementation;
+    a missing Version/Licence/Location/Quoted-evidence field, a version that does
+    not match the manifest pin, or a corpus-scope negative without a search log
+    fails the gate outright.
+    """
+    _, entries, _ = manifest_store.read(MANIFEST)
+    revs = {e["slug"]: e["arxiv_rev"] for e in entries if e.get("arxiv_rev") and e.get("slug")}
+    digests = sorted(p for p in check_digests.SUMMARIES.glob("*.md") if p.name != "README.md")
+    failures: list[str] = []
+    for path in digests:
+        failures.extend(check_digests.check_sweeps(path) if path.name == "SWEEPS.md"
+                        else check_digests.check_digest(path, revs))
+    if failures:
+        raise Failure("digest evidence incomplete (citable standard, #80)", failures)
+    return f"all {len(digests)} digests carry version, licence, location and quoted evidence"
+
+
 CHECKS = (
     ("manifest matches README-derived fields", check_manifest_matches_readme),
     ("--index --remote is read-only", check_remote_is_read_only),
     ("published counts match the manifest", check_published_counts),
+    ("digests carry citable evidence", check_digest_evidence),
 )
 
 

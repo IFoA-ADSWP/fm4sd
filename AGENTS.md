@@ -7,7 +7,7 @@ python3 scripts/check_reproducibility.py
 ```
 
 No test framework and no dependency installs — the gate is reproducibility, and this command
-is it. It needs no payload (`papers/` is absent in CI) and makes one network call. Three
+is it. It needs no payload (`papers/` is absent in CI) and makes one network call. Four
 checks:
 
 1. `--index` regenerated in a scratch copy equals `references/manifest.json` on every
@@ -26,6 +26,12 @@ checks:
    pair fails closed until it joins `LIVE_DOCS` (or moves under `docs/plans/` if it is
    history). The digests' prose about papers remains a manual read; their corpus figures are
    not.
+4. Every digest in `references/summaries/` carries citable evidence (#80):
+   `scripts/check_digests.py` HARD FAILS on a missing `Version read:` /
+   `Licence:` (per source entry, from the manifest) / `Location:` /
+   `Quoted evidence:` field, a version that does not match the manifest pin, or a
+   corpus-scope negative without a search log. No grandfathering — a new digest
+   lands with its `## Evidence` block or the gate stays red.
 
 CI runs the same command (`.github/workflows/reproducibility.yml`) on every PR and push to
 `main`. State which checks you ran when you report a change. A change to corpus-building or a

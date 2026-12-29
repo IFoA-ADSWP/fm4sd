@@ -38,3 +38,13 @@ TabPFN v2. These two read as a coherent programme on tuning cost.
 - Classification/regression on standard benchmarks — no actuarial or zero-heavy evaluation.
 - MLP ensembles, not ICL models. Performance does not transfer to the TabPFN family.
 - ICML 2026; very recent, no independent replication found in this corpus.
+
+## Evidence
+
+- Version read: arXiv 2607.05380v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2607.05380 (quoted verbatim below); source papers/tabpack/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> In deep learning for tabular data, efficient ensembles of multilayer perceptrons (MLPs) have recently emerged as effective and practical architectures. Existing methods of this kind use the same hyperparameters for all underlying MLPs, which requires hyperparameter tuning for achieving the best performance.
+- Search log: corpus-scope claim originates in the sweep recorded in [SWEEPS.md](SWEEPS.md) (terms, corpus version and date there); scope is that sweep's corpus, exclusions as recorded there.

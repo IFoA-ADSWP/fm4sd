@@ -75,3 +75,11 @@ independent instance of the same *kind* of claim, and be explicit that the objec
   falling "on the difficult side under a stated roughness bound."
 - The equality case γ = γ⋆ "remains unresolved."
 - Not insurance, not severity, not a tail metric.
+
+## Evidence
+
+- Version read: arXiv 2609.12136v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Quoted/table evidence under digest section(s): Relevance to this project; source: papers/temporal-tabular-shift/text.txt
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).
+- Search log: corpus-scope claim originates in the sweep recorded in [SWEEPS.md](SWEEPS.md) (terms, corpus version and date there); scope is that sweep's corpus, exclusions as recorded there.

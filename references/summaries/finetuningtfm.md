@@ -46,3 +46,12 @@ finetuning, you want something that improves query–key alignment specifically.
 - Evaluated on TabPFN **v2** specifically; the architecture has changed in later versions.
 - 50K-object ceiling means this says nothing about whether finetuning scales to the dataset sizes
   where a TFM would actually be deployed.
+
+## Evidence
+
+- Version read: arXiv 2506.08982v2 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2506.08982 (quoted verbatim below); source papers/finetuningtfm/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> Foundation models are an emerging research direction in tabular deep learning. Notably, TabPFNv2 recently claimed superior performance over traditional GBDT-based methods on small-scale datasets using an in-context learning paradigm, which does not adapt model parameters to target datasets.

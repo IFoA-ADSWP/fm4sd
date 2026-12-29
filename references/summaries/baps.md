@@ -97,3 +97,11 @@ could turn the hardware-blocked replication into something runnable on the curre
 - No released code link in the index entry.
 - The 1,953:1 figure is against a *million*-row training set; the relevant ratio at 50k rows
   would be much smaller and is not reported.
+
+## Evidence
+
+- Version read: arXiv 2608.12989v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Quoted/table evidence under digest section(s): What it does; source: papers/baps/text.txt
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).
+- Search log: corpus-scope claim originates in the sweep recorded in [SWEEPS.md](SWEEPS.md) (terms, corpus version and date there); scope is that sweep's corpus, exclusions as recorded there.
