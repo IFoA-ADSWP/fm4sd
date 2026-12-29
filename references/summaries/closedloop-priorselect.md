@@ -100,3 +100,10 @@ question only if the ceiling were a representation limit — and F30 says it is 
   than a synthetic tabular generator.
 - The headline 2.75× gain is a **descriptive cross-lineage comparison**, by the paper's own
   admission: the official base is not part of the paired test.
+
+## Evidence
+
+- Version read: arXiv 2609.06941v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Quoted/table evidence under digest section(s): How this maps onto this project; The one place it pushes back — and the distinction that matters; source: papers/closedloop-priorselect/text.txt
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).

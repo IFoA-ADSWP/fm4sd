@@ -371,6 +371,23 @@ cites the extracted text it came from. They are **synthesis, not primary sources
 any load-bearing claim against the paper before relying on it. `SWEEPS.md` records the
 `grep` queries used, so a negative result is reproducible rather than anecdotal.
 
+**Citable standard (#80, owner ruling 2026-12-29).** A positive claim in a digest must
+carry: the quoted sentence or table, its location (section/page), the version read, and
+the licence posture **per source entry**. A negative claim (no paper does X) must carry a
+search log: terms, corpus version, date, exclusions. Each digest therefore ends with an
+`## Evidence` block (`Version read:` / `Licence:` / `Location:` / `Quoted evidence:`,
+plus `Search log:` behind any corpus-scope uniqueness claim), filled from the manifest —
+the version pin and licence posture are the manifest's, per entry, not restated prose.
+Enforcement: `scripts/check_digests.py` (check 4 of `check_reproducibility.py`) HARD
+FAILS on any missing required field; existing digests were remediated in the same slice,
+no grandfathering. `SWEEPS.md` keeps its reproducible `fm4sd_search.py grep` command per
+question and a `## Search log` trailer.
+
+**Retrieval (#81, owner ruling 2026-12-29).** `grep` over `papers/` is sufficient now.
+Retrieval beyond grep (FTS/embeddings, semantic or ranked) is triggered by either:
+the corpus passing **1,500 entries**, or a needed query grep cannot express. Until a
+trigger fires there is no retrieval prototype to build.
+
 ## Corrections log
 
 | Date | Correction |

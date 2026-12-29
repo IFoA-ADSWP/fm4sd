@@ -109,3 +109,10 @@ techniques in records 2–6 are directly transferable. Two observations worth ca
   (898 lines) has gotten crowded.
 - The speedrun target is a RF-beating ROC AUC on **classification**. A continuous or
   two-part objective is a different target, and nothing here validates transfer to one.
+
+## Evidence
+
+- Version read: arXiv 2606.03681v1 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Quoted/table evidence under digest section(s): Records — the actual ledger; source: papers/modded-nanotabpfn/text.txt
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).

@@ -91,3 +91,10 @@ establishes the *existence* of the gap on our data, not its cure.
 One domain is not a verdict on the family: see
 [tabular-foundation-models-for-credit-risk](tabular-foundation-models-credit-risk.md) for the
 review that argues TFMs pay off where target data is small.
+
+## Evidence
+
+- Version read: arXiv 2605.22892v3 (manifest revision pin)
+- Licence: no licence record on the manifest entry — posture unknown, not permission
+- Location: Quoted/table evidence under digest section(s): What it finds; The mechanisms it names — the useful part; source: papers/tabpfn-insurance-pricing/text.txt
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).

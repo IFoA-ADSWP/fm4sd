@@ -165,3 +165,10 @@ TFMs but does not evaluate their tails**, and the seam W1 targets sits in that n
   methodological reference, not as measurements on our data.
 - Fetched with the same licence handling as the rest of the corpus; arXiv API reports
   `api-omitted` for all of them, so no payload is redistributable.
+
+## Evidence
+
+- Version read: Category digest over the actuarial entries; per-entry versions are the manifest `arxiv_rev` pins in references/manifest.json.
+- Licence: Per-entry licence posture in references/manifest.json (licence/shareable/redistributable per source entry).
+- Location: Quoted/table evidence under digest section(s): The four extracts that bear on W1; What this changes; source: papers/<actuarial slugs>/text.txt per entry
+- Quoted evidence: Blockquote(s)/table(s) in the digest body (see Location).

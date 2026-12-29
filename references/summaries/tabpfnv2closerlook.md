@@ -44,3 +44,12 @@ learn, the third works around the quadratic cost that makes large-scale hard.
   addressed there and the conclusions may not carry forward.
 - "Highly separable feature space" is qualitative; no downstream metric is given for the
   feature-extractor claim.
+
+## Evidence
+
+- Version read: arXiv 2502.17361v2 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2502.17361 (quoted verbatim below); source papers/tabpfnv2closerlook/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> Tabular datasets are inherently heterogeneous, presenting significant challenges for developing pre-trained foundation models. The recently introduced transformer-based Tabular Prior-data Fitted Network v2 (TabPFN v2) achieves unprecedented in-context learning performance across diverse downstream datasets, marking a pivotal advancement in tabular foundation models.

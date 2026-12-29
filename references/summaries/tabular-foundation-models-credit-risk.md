@@ -36,3 +36,12 @@ Credit risk is not insurance: different target, different exposure structure, di
 regulatory constraints. It is a review plus the authors' own comparison, not a run on our data,
 and nothing here reports a tail-accuracy measure. Treat the direction of its result as the
 usable part; do not import its numbers.
+
+## Evidence
+
+- Version read: arXiv 2605.18147v3 (manifest revision pin)
+- Licence: no licence record on the manifest entry — posture unknown, not permission
+- Location: Abstract of arXiv:2605.18147 (quoted verbatim below); source papers/tabular-foundation-models-for-credit-risk-prediction-a-dedicated-review-and-empi/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> Predictive models are central to credit risk management, where the accuracy of default-probability and loss estimates affects the profitability of lending and the stability of the financial system. Decades of benchmarking research have consolidated the state of the art, with gradient-boosting models often representing the strongest machine-learning benchmark, while linear and logistic models remain important regulatory and industry reference models.

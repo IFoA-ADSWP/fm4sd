@@ -63,3 +63,12 @@ Two direct implications for synthetic-pretraining speedrun work:
   from nanoTabPFN's bi-attention design, so the speedrun ledger's techniques do not all apply.
 - No actuarial or zero-heavy evaluation. CTR23 is regression, but ordinary continuous targets.
 - Scaling-law fits are on their own architecture; the exponents are not architecture-independent.
+
+## Evidence
+
+- Version read: arXiv 2410.18164v3 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2410.18164 (quoted verbatim below); source papers/tabdpt/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> Tabular data is one of the most ubiquitous sources of information worldwide, spanning a wide variety of domains. This inherent heterogeneity has slowed the development of Tabular Foundation Models (TFMs) capable of fast generalization to unseen datasets.

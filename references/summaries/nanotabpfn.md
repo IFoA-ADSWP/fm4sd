@@ -65,3 +65,12 @@ structural properties that shape what can be optimised:
 - **The hard-coded shape caps the achievable target.** Binary/5-feature/150-row means the eval
   target is weak evidence about the model being good — it is evidence about the model being
   fast *on that restricted shape*.
+
+## Evidence
+
+- Version read: arXiv 2511.03634v2 (manifest revision pin)
+- Licence: `api-omitted` in manifest — recorded as unknown, not permission (PROVENANCE §Licence); redistributable: false
+- Location: Abstract of arXiv:2511.03634 (quoted verbatim below); source papers/nanotabpfn/text.txt
+- Quoted evidence: Verbatim abstract quotation in this block; quoted/table evidence in body sections: none recorded.
+
+> Tabular foundation models such as TabPFN have revolutionized predictive machine learning for tabular data. At the same time, the driving factors of this revolution are hard to understand.
